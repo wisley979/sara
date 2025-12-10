@@ -1,0 +1,212 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Corpo geral */
+body {
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fecfef, #ffecd2);
+    color: #333;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* Tela de Entrada */
+#entrada {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.8);
+    z-index: 10;
+    transition: opacity 1s ease;
+}
+
+.coracoes {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.coracao {
+    position: absolute;
+    font-size: 2rem;
+    animation: flutuar 5s linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes flutuar {
+    0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+}
+
+.pergunta {
+    text-align: center;
+    z-index: 1;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.pergunta h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    color: #e91e63;
+}
+
+.pergunta button {
+    font-size: 1.5rem;
+    padding: 1rem 2rem;
+    margin: 0 1rem;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+#sim {
+    background: #4caf50;
+    color: white;
+}
+
+#sim:hover {
+    background: #45a049;
+}
+
+#nao {
+    background: #f44336;
+    color: white;
+}
+
+#nao:hover {
+    background: #d32f2f;
+}
+
+/* Conteúdo Principal */
+#conteudo {
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+#conteudo:not(.oculto) {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+header h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3rem;
+    text-align: center;
+    color: #e91e63;
+    margin-bottom: 2rem;
+}
+
+.fotos {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 2rem;
+}
+
+.foto {
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease;
+}
+
+.foto:hover {
+    transform: scale(1.05);
+}
+
+.mensagens {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.eu-te-amo {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem;
+    color: #e91e63;
+    margin: 1rem 0;
+    animation: pulsar 2s infinite;
+}
+
+@keyframes pulsar {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.poemas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    margin-bottom: 2rem;
+}
+
+.poema {
+    width: 45%;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 1.5rem;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    margin-bottom: 1rem;
+}
+
+.poema h2 {
+    font-family: 'Dancing Script', cursive;
+    color: #e91e63;
+    margin-bottom: 1rem;
+}
+
+.poema p {
+    line-height: 1.6;
+    font-style: italic;
+}
+
+footer {
+    text-align: center;
+    font-size: 1.2rem;
+    color: #e91e63;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .pergunta h1 {
+        font-size: 2rem;
+    }
+    .fotos {
+        flex-direction: column;
+        align-items: center;
+    }
+    .foto {
+        width: 250px;
+        height: 250px;
+        margin-bottom: 1rem;
+    }
+    .poemas {
+        flex-direction: column;
+    }
+    .poema {
+        width: 100%;
+    }
+}
